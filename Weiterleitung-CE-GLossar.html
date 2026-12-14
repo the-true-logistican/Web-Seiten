@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weiterleitung …</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f8f9fa;
+            color: #212529;
+            text-align: center;
+        }
+        .box {
+            padding: 2rem;
+            max-width: 400px;
+        }
+        a {
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <p>Sie werden weitergeleitet …</p>
+        <p><small>Falls nichts passiert, <a id="fallback-link" href="#">klicken Sie bitte hier</a>.</small></p>
+    </div>
+
+    <script>
+        // EINZIGE STELLE ZUM ÄNDERN:
+        const TARGET_URL = "https://the-true-logistican.github.io/Web-Seiten/CE-interactive-glossary-recycling-v8.4.html";
+        const DELAY_MS = 1500;
+
+        // 1. Klickbaren Fallback-Link synchronisieren
+        const linkEl = document.getElementById("fallback-link");
+        linkEl.href = TARGET_URL;
+
+        // 2. Meta-Refresh als zusätzliches Netz setzen (falls JS-Timer gestört wird)
+        const metaRefresh = document.createElement("meta");
+        metaRefresh.httpEquiv = "refresh";
+        metaRefresh.content = `${Math.max(1, Math.round(DELAY_MS / 1000))}; url=${TARGET_URL}`;
+        document.head.appendChild(metaRefresh);
+
+        // 3. Weiterleitung ohne neuen Browserverlauf-Eintrag
+        setTimeout(() => {
+            window.location.replace(TARGET_URL);
+        }, DELAY_MS);
+    </script>
+</body>
+</html>
