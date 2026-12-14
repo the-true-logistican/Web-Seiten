@@ -36,6 +36,10 @@
         const TARGET_URL = "https://the-true-logistican.github.io/Web-Seiten/CE-interactive-glossary-recycling-v8.6.html";
         const DELAY_MS = 1500;
 
+        // Cache-Buster anhängen (berücksichtigt, ob schon ein '?' in der URL steckt)
+        const separator = TARGET_URL.includes("?") ? "&" : "?";
+        const freshTargetUrl = `${TARGET_URL}${separator}_=${Date.now()}`;
+
         // 1. Klickbaren Fallback-Link synchronisieren
         const linkEl = document.getElementById("fallback-link");
         linkEl.href = TARGET_URL;
