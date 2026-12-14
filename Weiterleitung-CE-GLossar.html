@@ -42,7 +42,7 @@
 
         // 1. Klickbaren Fallback-Link synchronisieren
         const linkEl = document.getElementById("fallback-link");
-        linkEl.href = TARGET_URL;
+        linkEl.href = freshTargetUrl;
 
         // 2. Meta-Refresh als zusätzliches Netz setzen (falls JS-Timer gestört wird)
         const metaRefresh = document.createElement("meta");
