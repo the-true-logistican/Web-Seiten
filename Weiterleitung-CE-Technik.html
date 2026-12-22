@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weiterleitung / Redirect …</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f8f9fa;
+            color: #212529;
+            text-align: center;
+        }
+        .box {
+            padding: 2rem;
+            max-width: 480px;
+        }
+        .timer {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0.75rem 0;
+            font-variant-numeric: tabular-nums;
+        }
+        .lang-en {
+            color: #495057;
+            margin-top: 1.25rem;
+        }
+        a {
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <p><strong>Sie werden weitergeleitet …</strong></p>
+        <p class="lang-en"><strong>You are being redirected …</strong></p>
+
+        <div id="countdown" class="timer">2</div>
+
+        <p>
+            <small>
+                Falls nichts passiert, <a id="fallback-link-de" href="#">bitte hier klicken</a>.
+            </small>
+        </p>
+        <p class="lang-en">
+            <small>
+                If nothing happens, <a id="fallback-link-en" href="#">please click here</a>.
+            </small>
+        </p>
+    </div>
+
+    <script>
+        // EINZIGE STELLE FÜR DIE ZIEL-URL:
+        const TARGET_URL = "https://the-true-logistican.github.io/Web-Seiten/CE-interactive-glossary-recycling-v8.6.html";
+        // const TARGET_URL = "zielseite.html";
+        const DELAY_MS = 2000;
+
+        const separator = TARGET_URL.includes("?") ? "&" : "?";
+        const freshTargetUrl = `${TARGET_URL}${separator}_=${Date.now()}`;
+
+        document.getElementById("fallback-link-de").href = freshTargetUrl;
+        document.getElementById("fallback-link-en").href = freshTargetUrl;
+
+        const countdownEl = document.getElementById("countdown");
+        let remainingSec = Math.max(1, Math.ceil(DELAY_MS / 1000));
+        countdownEl.textContent = String(remainingSec);
+
+        const intervalId = setInterval(() => {
+            remainingSec -= 1;
+            if (remainingSec <= 0) {
+                countdownEl.textContent = "0";
+                clearInterval(intervalId);
+            } else {
+                countdownEl.textContent = String(remainingSec);
+            }
+        }, 1000);
+
+        setTimeout(() => {
+            window.location.replace(freshTargetUrl);
+        }, DELAY_MS);
+    </script>
+</body>
+</html>
